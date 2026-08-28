@@ -1,0 +1,831 @@
+/* reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333; /* Cinza escuro */
+    background-color: #fff; /* Branco */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* header */
+.header {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.8); /* Branco transparente */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #E91E63; /* Rosa */
+    cursor: pointer;
+    padding: 10px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #333; /* Cinza escuro */
+}
+
+.logo-highlight {
+    color: #E91E63; /* Rosa */
+}
+
+.logo-subtitle {
+    font-size: 10px;
+    color: #888; /* Cinza médio */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- SEÇÃO DESTAQUE (HERO) --- */
+.hero-section {
+    background: url('https://i.imgur.com/geDWZfZ.jpeg') no-repeat center center/cover;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto mais transparente para destaque */
+    background-blend-mode: overlay;
+    color: white;
+    text-align: center;
+    padding: 80px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+    background-color: transparent;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    line-height: 1.5;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* main content */
+.main-content {
+    padding: 40px 0;
+}
+
+.featured-section {
+    text-align: center;
+}
+
+/* products grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: url('https://i.imgur.com/DwtDrv7.jpeg') no-repeat center center/cover;
+    background-blend-mode: overlay;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeinup 0.6s ease-out;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15); /* Sombra rosa */
+}
+
+.product-image {
+    height: 250px;
+    background: #f8f8f8; /* Cinza claro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-image:hover img {
+    transform: scale(1.08); /* Efeito de zoom sutil ajustado para 1.08 */
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #333; /* Cinza escuro */
+    text-transform: capitalize;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #333;
+    text-shadow: none;
+}
+
+.product-tag {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: white; /* Branco */
+}
+
+.product-tag.premium {
+    background-color: #E91E63; /* Rosa */
+}
+
+.product-tag.classic {
+    background-color: #666; /* Cinza escuro */
+}
+
+.product-tag.exclusive {
+    background-color: #333; /* Preto */
+}
+
+.product-origin {
+    font-size: 14px;
+    color: #888; /* Cinza médio */
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.product-description {
+    font-size: 16px;
+    color: #555; /* Cinza */
+    line-height: 1.4;
+    margin-bottom: 15px;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.product-features-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.product-features-list li {
+    font-size: 14px;
+    color: #555; /* Cinza */
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-features-list i {
+    color: #E91E63; /* Rosa */
+    font-size: 10px;
+}
+
+.product-footer-info {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.add-to-cart-btn {
+    background-color: #F8F8F8; /* Cinza claro */
+    color: #E91E63; /* Rosa */
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: normal;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #E91E63; /* Rosa */
+    color: #fff; /* Branco */
+}
+
+/* scroll to top */
+.scroll-to-top {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: #E91E63; /* Rosa */
+    color: white; /* Branco */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background: #C2185B; /* Rosa mais escuro */
+    transform: translateY(-2px);
+}
+
+/* responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .logo-text {
+        font-size: 24px;
+    }
+
+    .logo-subtitle {
+        font-size: 8px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .product-title {
+        font-size: 20px;
+    }
+
+    .add-to-cart-btn {
+        padding: 8px 15px;
+    }
+
+    .hero-section {
+        padding: 80px 15px;
+        height: 50vh;
+    }
+    
+    .hero-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* animação */
+@keyframes fadeinup {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BARRA LATERAL (MENU SUSPENSO) --- */
+.sidebar {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-color: #fff; /* Branco */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: top 0.3s ease-in-out;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.open {
+    top: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee; /* Cinza bem claro */
+}
+
+.sidebar-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #E91E63; /* Rosa */
+}
+
+.close-sidebar-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888; /* Cinza médio */
+}
+
+.sidebar-content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.sidebar-nav a {
+    text-decoration: none;
+    color: #555; /* Cinza */
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-nav a:hover {
+    color: #E91E63; /* Rosa */
+}
+
+.submenu-arrow {
+    font-size: 14px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.submenu-arrow.rotated {
+    transform: rotate(90deg);
+}
+
+.submenu {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 10px;
+    display: none;
+}
+
+.submenu a {
+    font-size: 16px;
+    font-weight: 400;
+    color: #777; /* Cinza */
+    padding: 5px 0;
+}
+
+.submenu a:hover {
+    color: #E91E63; /* Rosa */
+}
+
+/* --- SEÇÕES ADICIONADAS --- */
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #333; /* Cinza escuro */
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #333;
+    text-shadow: none;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #E91E63; /* Rosa */
+}
+
+.services-section {
+    padding: 60px 0;
+    background-color: #f8f8f8; /* Cinza claro */
+    text-align: center;
+}
+
+.services-section .container {
+    max-width: 900px;
+}
+
+.services-description {
+    font-size: 16px;
+    color: #555; /* Cinza */
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: url('https://i.imgur.com/DwtDrv7.jpeg') no-repeat center center/cover;
+    background-blend-mode: overlay;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #f0f0f0;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15); /* Sombra rosa */
+}
+
+.service-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: #fdf2f6; /* Rosa muito claro */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.service-icon-wrapper i {
+    color: #E91E63; /* Rosa */
+    font-size: 32px;
+}
+
+.service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #333; /* Cinza escuro */
+    margin-bottom: 10px;
+}
+
+.service-text {
+    font-size: 14px;
+    color: #555; /* Cinza */
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 28px;
+    }
+
+    .services-list li {
+        font-size: 16px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .services-list li i {
+        margin-bottom: 5px;
+    }
+}
+
+.info-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.info-intro-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555; /* Cinza */
+    margin: 0 auto 15px; /* Margem superior zero, centralizado, e margem inferior de 15px */
+    max-width: 700px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.info-intro-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.info-card {
+    background: url('https://i.imgur.com/DwtDrv7.jpeg') no-repeat center center/cover;
+    background-blend-mode: overlay;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #f0f0f0; /* Cinza claro */
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15); /* Sombra rosa */
+}
+
+.info-list-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: #fdf2f6; /* Rosa muito claro */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.info-list-icon-wrapper i {
+    color: #E91E63; /* Rosa */
+    font-size: 32px;
+}
+
+.info-list-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #333; /* Cinza escuro */
+    margin-bottom: 5px;
+}
+
+.info-list-text {
+    font-size: 14px;
+    color: #555; /* Cinza */
+    line-height: 1.4;
+}
+
+.process-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.process-step {
+    background: url('https://i.imgur.com/DwtDrv7.jpeg') no-repeat center center/cover;
+    background-blend-mode: overlay;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #f0f0f0; /* Cinza claro */
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.process-step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15); /* Sombra rosa */
+}
+
+.process-step-icon {
+    background: #E91E63; /* Rosa */
+    color: white; /* Branco */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+}
+
+.process-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #333; /* Cinza escuro */
+    margin-bottom: 10px;
+}
+
+.process-step-text {
+    font-size: 14px;
+    color: #555; /* Cinza */
+    line-height: 1.4;
+}
+
+/* Estilo para as seções de produtos */
+.product-category-section {
+    padding-top: 40px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.product-info-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.highlight-pink {
+    color: #E91E63; /* Rosa */
+}
+
+/* --- Rodapé --- */
+.footer {
+    background-color: #333; /* Preto */
+    color: #f8f8f8; /* Cinza claro */
+    padding: 60px 0 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    color: #E91E63; /* Rosa */
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.footer-section h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #E91E63; /* Rosa */
+}
+
+/* Estilos combinados para os ícones */
+.social-icons,
+.contact-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icons a,
+.contact-icons a {
+    color: #f8f8f8; /* Cinza claro */
+    font-size: 24px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover,
+.contact-icons a:hover {
+    color: #E91E63; /* Rosa */
+    transform: translateY(-3px);
+}
+
+/* Estilos que permaneceram para a seção Endereço */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.contact-item i {
+    color: #E91E63; /* Rosa */
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444; /* Cinza um pouco mais escuro */
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #aaa; /* Cinza claro */
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+    }
+    .social-icons,
+    .contact-icons {
+        justify-content: center;
+    }
+}
+
+.social-icons .fab {
+    display: inline-block;
+}
